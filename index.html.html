@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyên đừng đóng tab nha 🥺</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ffd6e7,#ffe9c9);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:24px;
+    width:85%;
+    max-width:650px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#ff4f8b;
+}
+
+p{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+button{
+    padding:12px 24px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    margin:10px;
+}
+
+.next,.yes{
+    background:#ff4f8b;
+    color:white;
+}
+
+.no{
+    background:#ffb3c7;
+    color:#333;
+}
+
+.small{
+    margin-top:25px;
+    font-size:.8rem;
+    opacity:.6;
+}
+
+.floating{
+    position:fixed;
+    color:#ff4f8b;
+    font-weight:bold;
+    pointer-events:none;
+    animation:floatUp 1.5s linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        opacity:1;
+        transform:translateY(0);
+    }
+    to{
+        opacity:0;
+        transform:translateY(-60px);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<audio id="music" preload="auto" loop>
+    <source src="baby.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+    <div id="screen">
+
+        <h1>🎂</h1>
+
+        <p>
+            Hôm nay là sinh nhật ai vậy nhỉ?
+        </p>
+
+        <button class="next" onclick="step2()">
+            Tiếp theo
+        </button>
+
+    </div>
+
+    <div class="small">
+        made with 100% sự liều lĩnh của Thy ✨
+    </div>
+
+</div>
+
+<script>
+
+let musicStarted = false;
+
+function startMusic(){
+
+    if(!musicStarted){
+
+        const music = document.getElementById("music");
+
+        music.play().catch(err=>{
+            console.log(err);
+        });
+
+        musicStarted = true;
+    }
+}
+
+function step2(){
+
+    startMusic();
+
+    document.getElementById('screen').innerHTML=`
+
+    <h1>🎉</h1>
+
+    <p>
+    Chúc bạn một ngày sinh nhật vui vẻ nhóoooooo.
+    <br><br>
+    Gặp được Nguyên, Thy vui lắm íiiiii 🥹
+    </p>
+
+    <button class="next" onclick="step3()">
+    Tiếp theo
+    </button>
+
+    `;
+}
+
+function step3(){
+
+    document.getElementById('screen').innerHTML=`
+
+    <h1>😌</h1>
+
+    <p>
+    Bạn có muốn cuối tuần này đi chơi với mình hongggg?
+    </p>
+
+    <button class="yes" onclick="accepted()">
+    ✨ Ai dám từ chối
+    </button>
+
+    <button class="no" id="noBtn">
+    🏃 Honggggg thèm
+    </button>
+
+    `;
+
+    setTimeout(initNoButton,100);
+}
+
+function initNoButton(){
+
+    const btn=document.getElementById('noBtn');
+
+    function moveBtn(){
+
+        const x=Math.random()*(window.innerWidth-200);
+        const y=Math.random()*(window.innerHeight-100);
+
+        btn.style.position='fixed';
+        btn.style.left=x+'px';
+        btn.style.top=y+'px';
+
+        const texts=[
+            'Ê đừng bấm 😭',
+            'Hong được đâu 😝',
+            'Bấm nút kia kìaaaa 👉',
+            'Sinh nhật màaa 🥺'
+        ];
+
+        const msg=document.createElement('div');
+
+        msg.className='floating';
+
+        msg.innerText=
+        texts[Math.floor(Math.random()*texts.length)];
+
+        msg.style.left=x+'px';
+        msg.style.top=(y-30)+'px';
+
+        document.body.appendChild(msg);
+
+        setTimeout(()=>{
+            msg.remove();
+        },1500);
+    }
+
+    btn.addEventListener('mouseover',moveBtn);
+    btn.addEventListener('click',moveBtn);
+}
+
+function accepted(){
+
+    document.getElementById('screen').innerHTML=`
+
+    <h1>💖</h1>
+
+    <p id="msg">
+    May là hong từ chối 😌
+    </p>
+
+    `;
+
+    setTimeout(()=>{
+
+        document.getElementById('msg').innerHTML=
+        'Vậy cuối tuần này có hẹn rùi đó nhaaaa 💖';
+
+    },1500);
+
+    setTimeout(()=>{
+
+        document.getElementById('msg').innerHTML+=
+        '<br><br>Screenshot lại gửi Thy làm bằng chứng nha 😌📸';
+
+    },3000);
+}
+
+</script>
+
+</body>
+</html>
